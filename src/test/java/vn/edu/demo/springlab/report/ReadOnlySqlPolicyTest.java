@@ -23,7 +23,7 @@ class ReadOnlySqlPolicyTest {
                 ORDER BY total_amount DESC
                 """;
 
-        assertEquals(sql, policy.validate(sql));
+        assertEquals(sql.strip(), policy.validate(sql));
     }
 
     @Test

@@ -35,7 +35,7 @@ public class ReadOnlySqlPolicy {
 
     private static final Pattern TABLE_REFERENCE = Pattern.compile(
             "\\b(?:from|join)\\s+((?:\\[[^]]+]|[\\w]+)(?:\\.(?:\\[[^]]+]|[\\w]+)){0,2})"
-                    + "(?:\\s+(?:as\\s+)?([\\w]+))?",
+                    + "(?:\\s+(?:as\\s+)?(\\[[^]]+]|[\\w]+))?",
             Pattern.CASE_INSENSITIVE
     );
 
