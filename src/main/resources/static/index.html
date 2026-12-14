@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InsightAI - Nền tảng phân tích dữ liệu doanh nghiệp với AI">
+    <meta name="theme-color" content="#f7f8fc">
+
+    <title>InsightAI | Phân tích dữ liệu thông minh</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand"
+           href="#dashboard"
+           data-page="dashboard"
+           aria-label="InsightAI - về Tổng quan">
+
+            <span class="brand-logo">
+                <span>✦</span>
+            </span>
+
+            <span class="brand-info">
+                <strong>InsightAI</strong>
+                <small>INTELLIGENCE WORKSPACE</small>
+            </span>
+        </a>
+
+        <div class="workspace-switch">
+            <span class="workspace-avatar">W</span>
+
+            <span class="workspace-info">
+                <strong>Không gian làm việc</strong>
+                <small>Workspace chính</small>
+            </span>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">KHÔNG GIAN LÀM VIỆC</span>
+
+            <nav class="sidebar-nav" aria-label="Điều hướng chính">
+
+                <a href="#dashboard"
+                   class="nav-link active"
+                   data-page="dashboard">
+                    <span class="nav-icon">▦</span>
+                    <span>Tổng quan</span>
+                </a>
+
+                <a href="#ai-lab"
+                   class="nav-link"
+                   data-page="ai-lab">
+                    <span class="nav-icon">✧</span>
+                    <span>Phòng thí nghiệm AI</span>
+                    <span class="nav-soon">AI</span>
+                </a>
+
+                <a href="#reports"
+                   class="nav-link"
+                   data-page="reports">
+                    <span class="nav-icon">▤</span>
+                    <span>Lịch sử báo cáo</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">CÔNG CỤ HỆ THỐNG</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="#sql-inspector"
+                   class="nav-link"
+                   data-page="sql-inspector">
+                    <span class="nav-icon">⌘</span>
+                    <span>Trình kiểm tra SQL</span>
+                </a>
+
+                <a href="#settings"
+                   class="nav-link"
+                   data-page="settings">
+                    <span class="nav-icon">⚙</span>
+                    <span>Cài đặt</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-help">
+            <span class="help-icon">?</span>
+
+            <span>
+                <strong>Cần hỗ trợ?</strong>
+                <small>Trung tâm trợ giúp</small>
+            </span>
+
+            <span class="help-arrow">↗</span>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-indicator"></span>
+
+                <div>
+                    <strong>Trạng thái hệ thống</strong>
+                    <small>Được xác minh qua API</small>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">QH</div>
+
+                <div class="user-info">
+                    <strong>Quản trị viên</strong>
+                    <small>Chủ không gian làm việc</small>
+                </div>
+
+                <span class="profile-menu">···</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="icon-button mobile-menu"
+                        id="menuToggle"
+                        aria-label="Mở menu">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Không gian làm việc</span>
+                    <span class="breadcrumb-separator">/</span>
+                    <strong id="breadcrumbTitle">Tổng quan</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="backend-status" id="backendStatus">
+                    <span class="status-indicator"></span>
+                    <span>Đang kết nối...</span>
+                </div>
+
+                <span class="topbar-date" id="todayLabel"></span>
+
+                <div class="topbar-avatar" title="Quản trị viên">
+                    QH
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =================================================
+             TRANG TỔNG QUAN
+        ================================================== -->
+        <section class="page-content" id="dashboardPage">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        TRUNG TÂM ĐIỀU HÀNH
+                    </span>
+
+                    <h1>Tổng quan</h1>
+
+                    <p>
+                        Theo dõi hoạt động phân tích và các báo cáo được tạo bởi AI.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="refreshDashboard">
+                    <span class="button-icon">↻</span>
+                    Làm mới dữ liệu
+                </button>
+
+            </div>
+
+            <!-- BANNER -->
+            <div class="welcome-strip">
+
+                <div class="welcome-copy">
+
+                    <span class="welcome-kicker">
+                        INSIGHTAI WORKSPACE
+                    </span>
+
+                    <h2>Biến dữ liệu thành quyết định tốt hơn.</h2>
+
+                    <p>
+                        Đặt câu hỏi bằng ngôn ngữ tự nhiên.
+                        InsightAI hỗ trợ truy vấn và diễn giải dữ liệu doanh nghiệp.
+                    </p>
+
+                    <a href="#reports"
+                       class="welcome-link"
+                       data-page="reports">
+                        Khám phá báo cáo
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="welcome-art" aria-hidden="true">
+                    <span class="orbit orbit-one"></span>
+                    <span class="orbit orbit-two"></span>
+                    <span class="orbit orbit-three"></span>
+                    <span class="art-core">✦</span>
+                    <span class="art-spark spark-one">✧</span>
+                    <span class="art-spark spark-two">✦</span>
+                </div>
+
+            </div>
+
+            <!-- THỐNG KÊ -->
+            <div class="section-heading">
+
+                <div>
+                    <h2>Chỉ số báo cáo</h2>
+                    <p>Tình hình xử lý yêu cầu phân tích</p>
+                </div>
+
+                <span class="live-label">
+                    <i></i>
+                    Dữ liệu trực tiếp
+                </span>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-title">Tổng báo cáo</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+
+                    <div class="stat-value" id="totalReports">--</div>
+
+                    <div class="stat-description">
+                        Tổng số yêu cầu đã ghi nhận
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-title">Đã hoàn thành</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <div class="stat-value" id="completedReports">--</div>
+
+                    <div class="stat-description">
+                        Báo cáo xử lý thành công
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-title">Đang xử lý</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+
+                    <div class="stat-value" id="processingReports">--</div>
+
+                    <div class="stat-description">
+                        Đang chờ hoặc thực thi
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-card-top">
+                        <span class="stat-title">Thất bại</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+
+                    <div class="stat-value" id="failedReports">--</div>
+
+                    <div class="stat-description">
+                        Yêu cầu cần kiểm tra lại
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- TẠO BÁO CÁO + HẠ TẦNG -->
+            <div class="dashboard-grid">
+
+                <section class="panel prompt-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="eyebrow">TRỢ LÝ PHÂN TÍCH AI</span>
+
+                            <h2>Tạo báo cáo mới</h2>
+
+                            <p>
+                                Mô tả điều bạn muốn tìm hiểu từ dữ liệu.
+                            </p>
+                        </div>
+
+                        <span class="panel-icon">✧</span>
+
+                    </div>
+
+                    <form id="reportForm">
+
+                        <label for="reportPrompt">
+                            Câu hỏi phân tích
+                        </label>
+
+                        <textarea
+                            id="reportPrompt"
+                            name="prompt"
+                            rows="5"
+                            placeholder="Ví dụ: Hãy thống kê tổng số lượng tồn kho theo từng kho hàng..."
+                            required
+                        ></textarea>
+
+                        <div class="form-footer">
+                            <span id="promptCounter">0/2000</span>
+                            <span>Hỗ trợ bởi mô hình AI nội bộ</span>
+                        </div>
+                        <div id="promptValidationMessage"
+                             class="prompt-validation-message"
+                             role="alert"
+                             aria-live="assertive"
+                             hidden></div>
+
+                        <label for="templateSelect">
+                            Mẫu báo cáo
+                        </label>
+
+                        <select id="templateSelect" name="templateId">
+                            <option value="inventory">Báo cáo tồn kho</option>
+                            <option value="management">Báo cáo quản trị</option>
+                        </select>
+
+                        <button type="submit"
+                                class="button button-primary submit-button"
+                                id="submitReport">
+                            <span>✧</span>
+                            Tạo báo cáo bằng AI
+                        </button>
+
+                        <div id="submitMessage"
+                             class="message"
+                             role="status"
+                             aria-live="polite">
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="panel system-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="eyebrow">HẠ TẦNG NỀN TẢNG</span>
+
+                            <h2>Thành phần hệ thống</h2>
+
+                            <p>
+                                Các dịch vụ tham gia xử lý báo cáo.
+                            </p>
+                        </div>
+
+                        <span class="infra-chip">4 thành phần</span>
+
+                    </div>
+
+                    <div class="service-list">
+
+                        <div class="service-item">
+                            <div class="service-icon spring">JB</div>
+
+                            <div class="service-info">
+                                <strong>Spring Boot</strong>
+                                <small>Dịch vụ Backend & REST API</small>
+                            </div>
+
+                            <span class="service-badge">API</span>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon database">DB</div>
+
+                            <div class="service-info">
+                                <strong>SQL Server</strong>
+                                <small>Lưu trữ dữ liệu doanh nghiệp</small>
+                            </div>
+
+                            <span class="service-badge">DATABASE</span>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon queue">MQ</div>
+
+                            <div class="service-info">
+                                <strong>RabbitMQ</strong>
+                                <small>Điều phối tác vụ bất đồng bộ</small>
+                            </div>
+
+                            <span class="service-badge">QUEUE</span>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon ai">AI</div>
+
+                            <div class="service-info">
+                                <strong>Ollama</strong>
+                                <small>Mô hình ngôn ngữ chạy nội bộ</small>
+                            </div>
+
+                            <span class="service-badge">AI MODEL</span>
+                        </div>
+
+                    </div>
+
+                    <div class="system-note">
+                        <span>ⓘ</span>
+                        Danh sách mô tả kiến trúc, không phải phép kiểm tra sức khỏe từng dịch vụ.
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- BÁO CÁO GẦN ĐÂY -->
+            <section class="panel reports-panel">
+
+                <div class="panel-heading reports-heading">
+
+                    <div>
+                        <span class="eyebrow">THEO DÕI HOẠT ĐỘNG</span>
+
+                        <h2>Báo cáo gần đây</h2>
+
+                        <p>
+                            Các yêu cầu phân tích mới nhất trong hệ thống.
+                        </p>
+                    </div>
+
+                    <a href="#reports"
+                       class="text-link"
+                       data-page="reports">
+                        Xem tất cả báo cáo <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NỘI DUNG YÊU CẦU</th>
+                                <th>MẪU BÁO CÁO</th>
+                                <th>TRẠNG THÁI</th>
+                                <th>THỜI GIAN TẠO</th>
+                                <th>THAO TÁC</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentReportsBody">
+                            <tr>
+                                <td colspan="5" class="table-empty">
+                                    Đang tải dữ liệu...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="reportCount">Đang tải...</span>
+
+                    <a href="#reports"
+                       data-page="reports"
+                       class="text-link">
+                        Quản lý báo cáo <span>→</span>
+                    </a>
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- =================================================
+             PHÒNG THÍ NGHIỆM AI
+        ================================================== -->
+        <section class="page-content placeholder-page hidden"
+                 id="aiLabPage">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">KHÔNG GIAN AI</span>
+                    <h1>Phòng thí nghiệm AI</h1>
+                    <p>
+                        Không gian thử nghiệm câu lệnh và phân tích dữ liệu chuyên sâu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="placeholder-card">
+                <span class="placeholder-icon">✧</span>
+                <strong>Tính năng đang được phát triển</strong>
+                <small>
+                    Các chức năng tạo báo cáo hiện có vẫn sử dụng tại trang Tổng quan.
+                </small>
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             LỊCH SỬ BÁO CÁO
+        ================================================== -->
+        <section class="page-content reports-page hidden"
+                 id="reportsPage">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        QUẢN LÝ DỮ LIỆU
+                    </span>
+
+                    <h1>Lịch sử báo cáo</h1>
+
+                    <p>
+                        Theo dõi, tìm kiếm và quản lý các báo cáo phân tích được tạo bởi AI.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="refreshReports">
+                    <span class="button-icon">↻</span>
+                    Làm mới
+                </button>
+            </div>
+
+            <div class="history-summary">
+                <div>
+                    <span class="history-summary-label">Tổng số báo cáo</span>
+                    <strong id="historyTotal">--</strong>
+                </div>
+
+                <div class="history-summary-icon">▤</div>
+            </div>
+
+            <section class="panel history-filter-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">BỘ LỌC DỮ LIỆU</span>
+                        <h2>Tìm kiếm báo cáo</h2>
+                        <p>Thu hẹp danh sách theo nội dung và trạng thái.</p>
+                    </div>
+                </div>
+
+                <div class="history-filter-grid">
+
+                    <div class="filter-field">
+                        <label for="reportSearch">Từ khóa tìm kiếm</label>
+
+                        <input
+                            type="search"
+                            id="reportSearch"
+                            placeholder="Nhập nội dung câu hỏi..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="reportStatusFilter">Trạng thái</label>
+
+                        <select id="reportStatusFilter">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="QUEUED">Đang chờ</option>
+                            <option value="RUNNING">Đang xử lý</option>
+                            <option value="COMPLETED">Đã hoàn thành</option>
+                            <option value="FAILED">Thất bại</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="reportPageSize">Số dòng mỗi trang</label>
+
+                        <select id="reportPageSize">
+                            <option value="5">5 báo cáo</option>
+                            <option value="10" selected>10 báo cáo</option>
+                            <option value="20">20 báo cáo</option>
+                            <option value="50">50 báo cáo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="panel history-table-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">DỮ LIỆU HỆ THỐNG</span>
+                        <h2>Danh sách báo cáo</h2>
+                        <p id="historyDescription">
+                            Danh sách được tải trực tiếp từ hệ thống.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>NỘI DUNG YÊU CẦU</th>
+                                <th>MẪU BÁO CÁO</th>
+                                <th>TRẠNG THÁI</th>
+                                <th>THỜI GIAN TẠO</th>
+                                <th>THAO TÁC</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyReportsBody">
+                            <tr>
+                                <td colspan="5" class="table-empty">
+                                    Đang tải danh sách báo cáo...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="history-pagination">
+
+                    <span id="historyPageInfo">
+                        Đang tải...
+                    </span>
+
+                    <div class="pagination-controls">
+
+                        <button type="button"
+                                class="button button-secondary"
+                                id="previousReportsPage"
+                                disabled>
+                            ← Trước
+                        </button>
+
+                        <span id="historyPageNumber">1 / 1</span>
+
+                        <button type="button"
+                                class="button button-secondary"
+                                id="nextReportsPage"
+                                disabled>
+                            Sau →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- =================================================
+             TRÌNH KIỂM TRA SQL
+        ================================================== -->
+        <section class="page-content placeholder-page hidden"
+                 id="sqlInspectorPage">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">TRUY VẤN DỮ LIỆU</span>
+                    <h1>Trình kiểm tra SQL</h1>
+                    <p>
+                        Khu vực kiểm tra câu lệnh SQL được AI sinh ra.
+                    </p>
+                </div>
+            </div>
+
+            <div class="placeholder-card">
+                <span class="placeholder-icon">⌘</span>
+                <strong>Tính năng đang được phát triển</strong>
+                <small>
+                    Chính sách chỉ đọc ở Backend được giữ nguyên.
+                </small>
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             CÀI ĐẶT
+        ================================================== -->
+        <section class="page-content placeholder-page hidden"
+                 id="settingsPage">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">TÙY CHỈNH</span>
+                    <h1>Cài đặt</h1>
+                    <p>
+                        Các tùy chọn cấu hình giao diện và hệ thống.
+                    </p>
+                </div>
+            </div>
+
+            <div class="placeholder-card">
+                <span class="placeholder-icon">⚙</span>
+                <strong>Chưa có tùy chọn khả dụng</strong>
+                <small>
+                    Cấu hình Backend hiện tại không bị thay đổi.
+                </small>
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             MODAL CHI TIẾT BÁO CÁO
+        ================================================== -->
+        <div class="report-modal hidden"
+             id="reportDetailModal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="reportDetailTitle">
+
+            <div class="report-modal-backdrop"
+                 data-close-modal></div>
+
+            <div class="report-modal-content">
+
+                <div class="report-modal-header">
+
+                    <div>
+                        <span class="eyebrow">INSIGHTAI REPORT</span>
+                        <h2 id="reportDetailTitle">Chi tiết báo cáo</h2>
+                    </div>
+
+                    <button type="button"
+                            class="icon-button"
+                            id="closeReportModal"
+                            aria-label="Đóng">
+                        ✕
+                    </button>
+
+                </div>
+
+                <div class="report-modal-body"
+                     id="reportDetailBody">
+                    <div class="detail-empty">
+                        Chọn một báo cáo để xem nội dung.
+                    </div>
+                </div>
+
+                <div class="report-modal-footer"
+                     id="reportDetailFooter">
+
+                    <button type="button"
+                            class="button button-secondary"
+                            id="closeReportModalFooter">
+                        Đóng
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <span>
+                © 2026 InsightAI · Nền tảng phân tích dữ liệu doanh nghiệp
+            </span>
+
+            <span>
+                Vận hành bởi Spring Boot & Ollama
+            </span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- GIỮ NGUYÊN THỨ TỰ LOAD SCRIPT -->
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/reports.js"></script>
+<script src="/js/app.js"></script>
+
+</body>
+</html>

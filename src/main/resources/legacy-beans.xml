@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+         https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean mẫu để tái sử dụng CẤU HÌNH; không phải kế thừa Java. -->
+    <bean id="greetingTemplate"
+          class="vn.edu.demo.springlab.legacy.GreetingFormatter"
+          abstract="true">
+        <property name="prefix" value="Xin chào"/>
+    </bean>
+
+    <bean id="friendlyGreeting" parent="greetingTemplate">
+        <property name="prefix" value="Chào bạn"/>
+    </bean>
+    <alias name="friendlyGreeting" alias="helloBean"/>
+</beans>

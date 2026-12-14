@@ -1,0 +1,382 @@
+{
+  "info": {
+    "_postman_id": "3f80574f-a1b5-460b-9dfe-7ab1bc90d1b4",
+    "name": "InsightAI - Giai đoạn 4 API Regression",
+    "description": "Bộ kiểm thử hồi quy API dựa trên ReportController hiện tại. Chạy theo thứ tự; request tạo báo cáo tự lưu reportId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60849469",
+    "_collection_link": "https://go.postman.co/collection/60849469-3f80574f-a1b5-460b-9dfe-7ab1bc90d1b4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Health / OpenAPI",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('OpenAPI trả HTTP 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v3/api-docs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v3",
+            "api-docs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Lấy danh sách template",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Templates trả HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Có template inventory và management', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.include('inventory');",
+              "  pm.expect(body).to.include('management');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports/templates",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports",
+            "templates"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Thống kê báo cáo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statistics trả HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Có đủ các trường thống kê', function () {",
+              "  const b = pm.response.json();",
+              "  ['total','queued','running','completed','failed'].forEach(k => pm.expect(b).to.have.property(k));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports/statistics",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports",
+            "statistics"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Tạo báo cáo (async 202)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tạo report trả HTTP 202', function () { pm.response.to.have.status(202); });",
+              "const b = pm.response.json();",
+              "pm.test('Response có report id và trạng thái', function () {",
+              "  pm.expect(b).to.have.property('id');",
+              "  pm.expect(b).to.have.property('status');",
+              "});",
+              "if (b.id) pm.collectionVariables.set('reportId', b.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"{{prompt}}\",\"templateId\":\"{{templateId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/reports",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Lịch sử có phân trang",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('History trả HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Có cấu trúc phân trang', function () {",
+              "  const b = pm.response.json();",
+              "  ['content','page','size','totalElements','totalPages','first','last'].forEach(k => pm.expect(b).to.have.property(k));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports?page=0&size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Lọc history theo trạng thái",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Filter trạng thái trả HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Mọi kết quả có status COMPLETED', function () {",
+              "  pm.response.json().content.forEach(x => pm.expect(x.status).to.eql('COMPLETED'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports?page=0&size=10&status= FAILED",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            },
+            {
+              "key": "status",
+              "value": " FAILED"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Tìm kiếm history theo keyword",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Keyword search trả HTTP 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports?page=0&size=10&keyword={{prompt}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            },
+            {
+              "key": "keyword",
+              "value": "{{prompt}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Chi tiết report đã tạo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Report detail trả HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('Có các trường trạng thái và dữ liệu', function () {",
+              "  pm.expect(b).to.have.property('status');",
+              "  pm.expect(b).to.have.property('prompt');",
+              "});",
+              "if (b.status === 'COMPLETED') {",
+              "  pm.test('Report hoàn tất có SQL, rows và report', function () {",
+              "    pm.expect(b.generatedSql).to.be.a('string').and.not.empty;",
+              "    pm.expect(b.rows).to.exist;",
+              "    pm.expect(b.report).to.be.a('string').and.not.empty;",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports/{{reportId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports",
+            "{{reportId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Retry report FAILED (chỉ chạy khi reportId FAILED)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Retry chỉ chấp nhận HTTP 202 khi report FAILED', function () { pm.response.to.have.status(202); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports/{{reportId}}/retry",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reports",
+            "{{reportId}}",
+            "retry"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "reportId",
+      "value": ""
+    },
+    {
+      "key": "prompt",
+      "value": "Thống kê tổng giá trị đơn hàng theo từng nhà cung cấp."
+    },
+    {
+      "key": "templateId",
+      "value": "inventory"
+    }
+  ]
+}

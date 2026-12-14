@@ -1,3 +1,42 @@
+<<<<<<< HEAD
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# Logs
+*.log
+app-error.txt
+logs/
+
+# IDE - IntelliJ IDEA
+.idea/
+*.iml
+
+# IDE - Eclipse
+.metadata/
+.classpath
+.project
+.settings/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+.git-backup/
+=======
 target/
 pom.xml.tag
 pom.xml.releaseBackup
@@ -15,3 +54,4 @@ buildNumber.properties
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+>>>>>>> d43a8c16ff28db1d94c19ee53677b9b40578b29d

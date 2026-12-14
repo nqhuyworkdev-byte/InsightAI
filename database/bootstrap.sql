@@ -1,0 +1,4 @@
+IF DB_ID(N'SpringLab') IS NULL
+BEGIN
+    CREATE DATABASE SpringLab;
+END;

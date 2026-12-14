@@ -1,0 +1,16 @@
+INSERT INTO students (name, email) VALUES ('Nguyen Van An', 'an@example.com');
+INSERT INTO students (name, email) VALUES ('Tran Thi Binh', 'binh@example.com');
+INSERT INTO suppliers (name, email, phone) VALUES ('Cong ty Thiet bi Sao Viet', 'sales@saoviet.example', '0901000001');
+INSERT INTO suppliers (name, email, phone) VALUES ('Cong ty Van phong Minh Chau', 'contact@minhchau.example', '0901000002');
+INSERT INTO warehouses (name, location) VALUES ('Kho Ha Noi', 'Ha Noi');
+INSERT INTO warehouses (name, location) VALUES ('Kho Ho Chi Minh', 'TP Ho Chi Minh');
+INSERT INTO products (sku, name, category, unit_price, supplier_id) VALUES ('LAP-001', 'Laptop van phong', 'Dien tu', 18500000, 1);
+INSERT INTO products (sku, name, category, unit_price, supplier_id) VALUES ('MOU-001', 'Chuot khong day', 'Phu kien', 350000, 1);
+INSERT INTO products (sku, name, category, unit_price, supplier_id) VALUES ('PEN-001', 'But bi xanh', 'Van phong pham', 5000, 2);
+INSERT INTO inventory (product_id, warehouse_id, quantity, reorder_level) VALUES (1, 1, 12, 4);
+INSERT INTO inventory (product_id, warehouse_id, quantity, reorder_level) VALUES (1, 2, 5, 3);
+INSERT INTO inventory (product_id, warehouse_id, quantity, reorder_level) VALUES (2, 1, 40, 10);
+INSERT INTO inventory (product_id, warehouse_id, quantity, reorder_level) VALUES (2, 2, 6, 8);
+INSERT INTO inventory (product_id, warehouse_id, quantity, reorder_level) VALUES (3, 1, 250, 50);
+INSERT INTO purchase_orders (supplier_id, warehouse_id, order_date, status) VALUES (1, 1, '2026-01-15', 'RECEIVED');
+INSERT INTO purchase_order_items (purchase_order_id, product_id, quantity, unit_cost) VALUES (1, 1, 10, 17000000);
