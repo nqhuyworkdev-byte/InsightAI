@@ -64,18 +64,24 @@ class ReadOnlySqlPolicyTest {
     void rejectsWriteStatementsAndMultipleStatements() {
         assertThrows(IllegalArgumentException.class,
                 () -> policy.validate("DELETE FROM dbo.students"));
+
         assertThrows(IllegalArgumentException.class,
-                () -> policy.validate("SELECT * FROM dbo.students; SELECT * FROM dbo.products"));
+                () -> policy.validate(
+                        "SELECT * FROM dbo.students; SELECT * FROM dbo.products"));
+
         assertThrows(IllegalArgumentException.class,
-                () -> policy.validate("SELECT * INTO dbo.copy_students FROM dbo.students"));
+                () -> policy.validate(
+                        "SELECT * INTO dbo.copy_students FROM dbo.students"));
     }
 
     @Test
     void rejectsTablesOutsideAllowlistAndCommaJoins() {
         assertThrows(IllegalArgumentException.class,
                 () -> policy.validate("SELECT * FROM sys.tables"));
+
         assertThrows(IllegalArgumentException.class,
-                () -> policy.validate("SELECT * FROM dbo.students s, dbo.products p"));
+                () -> policy.validate(
+                        "SELECT * FROM dbo.students s, dbo.products p"));
     }
 
     @Test
@@ -85,6 +91,66 @@ class ReadOnlySqlPolicyTest {
 
         assertEquals(
                 "SELECT 'p.not_an_alias' AS note FROM dbo.students",
-                policy.validate("SELECT 'p.not_an_alias' AS note FROM dbo.students"));
+                policy.validate(
+                        "SELECT 'p.not_an_alias' AS note FROM dbo.students"));
+    }
+
+    // New tests: SQL keywords inside string literals
+
+    @Test
+    void acceptsDangerousKeywordsInsideStringLiterals() {
+        String sql = """
+                SELECT 'Please update the product description'
+                AS note
+                FROM dbo.products
+                """;
+
+        assertEquals(sql.strip(), policy.validate(sql));
+    }
+
+    @Test
+    void acceptsCommentMarkersInsideStringLiterals() {
+        String sql = """
+                SELECT 'This text contains -- and /* comment */'
+                AS note
+                FROM dbo.products
+                """;
+
+        assertEquals(sql.strip(), policy.validate(sql));
+    }
+
+    @Test
+    void acceptsSemicolonInsideStringLiterals() {
+        String sql = """
+                SELECT 'Product A; Product B'
+                AS note
+                FROM dbo.products
+                """;
+
+        assertEquals(sql.strip(), policy.validate(sql));
+    }
+
+    @Test
+    void rejectsDangerousKeywordsOutsideStringLiterals() {
+        String sql = """
+                SELECT product_name
+                FROM dbo.products
+                WHERE product_name = 'Laptop'
+                UPDATE products SET product_name = 'Phone'
+                """;
+
+        assertThrows(IllegalArgumentException.class,
+                () -> policy.validate(sql));
+    }
+
+    @Test
+    void acceptsEscapedQuotesAndDangerousKeywordsInsideStringLiterals() {
+        String sql = """
+                SELECT 'Customer''s update request'
+                  AS note
+                FROM dbo.products
+            """;
+
+        assertEquals(sql.strip(), policy.validate(sql));
     }
 }
