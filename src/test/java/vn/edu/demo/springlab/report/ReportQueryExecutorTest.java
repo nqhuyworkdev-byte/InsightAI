@@ -71,4 +71,14 @@ class ReportQueryExecutorTest {
         assertTrue(rows.get(0).containsKey("NAME"));
         assertTrue(rows.get(0).containsKey("STOCK"));
     }
+    @Test
+    void executeShouldReturnEmptyListWhenQueryHasNoResults() {
+        ReportQueryExecutor executor =
+                new ReportQueryExecutor(jdbcTemplate, 10, 5);
+    
+        List<Map<String, Object>> rows = executor.execute(
+                "SELECT id, product_name FROM products WHERE id = 999");
+    
+        assertTrue(rows.isEmpty());
+    }
 }
