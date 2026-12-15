@@ -105,6 +105,11 @@ For development outside Docker:
 
 - Java 17
 - Apache Maven
+- A reachable Microsoft SQL Server instance.
+- A reachable RabbitMQ instance.
+- A reachable Ollama instance with the configured model available.
+
+When running the application outside Docker, configure the database, RabbitMQ, and Ollama connection settings to point to your local or remote services. Docker Compose provides the service configuration and environment wiring for the containerized setup.
 
 ### 1. Clone the Repository
 
