@@ -153,4 +153,15 @@ class ReadOnlySqlPolicyTest {
 
         assertEquals(sql.strip(), policy.validate(sql));
     }
+
+    @Test
+    void rejectsUnterminatedStringLiteral() {
+        String sql = """
+                SELECT 'Unterminated string
+                FROM dbo.products
+            """;
+
+        assertThrows(IllegalArgumentException.class,
+                () -> policy.validate(sql));
+    }
 }
