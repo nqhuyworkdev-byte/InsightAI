@@ -72,6 +72,12 @@ public class ReadOnlySqlPolicy {
                     "Only one SELECT statement is permitted.");
         }
 
+        // Reject unterminated SQL string literals.
+        if (!hasValidStringLiterals(sql)) {
+            throw new IllegalArgumentException(
+                    "The generated SQL contains an unterminated string literal.");
+        }
+
         // Remove string literals before checking prohibited SQL constructs.
         String inspectedSql = removeStringLiterals(sql);
 
@@ -141,6 +147,29 @@ public class ReadOnlySqlPolicy {
         }
 
         return sql;
+    }
+
+    /**
+     * Checks whether all SQL string literals are properly terminated.
+     * SQL escapes a single quote inside a string by doubling it ('').
+     */
+    private boolean hasValidStringLiterals(String sql) {
+        boolean insideString = false;
+
+        for (int i = 0; i < sql.length(); i++) {
+            if (sql.charAt(i) == '\'') {
+                if (insideString
+                        && i + 1 < sql.length()
+                        && sql.charAt(i + 1) == '\'') {
+                    // Skip the escaped quote.
+                    i++;
+                } else {
+                    insideString = !insideString;
+                }
+            }
+        }
+
+        return !insideString;
     }
 
     private String removeStringLiterals(String sql) {
