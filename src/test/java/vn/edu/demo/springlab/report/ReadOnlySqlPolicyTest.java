@@ -153,4 +153,39 @@ class ReadOnlySqlPolicyTest {
 
         assertEquals(sql.strip(), policy.validate(sql));
     }
+    @Test
+    void rejectsNullAndBlankSqlInputs() {
+        assertThrows(IllegalArgumentException.class,
+                () -> policy.validate(null));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> policy.validate(""));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> policy.validate("   "));
+    }
+
+    @Test
+    void acceptsSqlWrappedInMarkdownCodeFence() {
+        String sql = """
+                ```sql
+                SELECT * FROM dbo.students
+                ```
+                """;
+
+        assertEquals(
+                "SELECT * FROM dbo.students",
+                policy.validate(sql));
+    }
+
+    @Test
+    void rejectsTablesOutsideDboSchema() {
+        assertThrows(IllegalArgumentException.class,
+                () -> policy.validate(
+                        "SELECT * FROM reporting.students"));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> policy.validate(
+                        "SELECT * FROM sales.dbo.students"));
+    }
 }
