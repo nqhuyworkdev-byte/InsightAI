@@ -72,18 +72,20 @@ public class ReadOnlySqlPolicy {
                     "Only one SELECT statement is permitted.");
         }
 
-        if (sql.contains(";")
-                || sql.contains("--")
-                || sql.contains("/*")
-                || sql.contains("*/")
-                || sql.contains("#")
-                || FORBIDDEN.matcher(sql).find()
-                || COMMA_JOIN.matcher(sql).find()) {
+        // Remove string literals before checking prohibited SQL constructs.
+        String inspectedSql = removeStringLiterals(sql);
+
+        if (inspectedSql.contains(";")
+                || inspectedSql.contains("--")
+                || inspectedSql.contains("/*")
+                || inspectedSql.contains("*/")
+                || inspectedSql.contains("#")
+                || FORBIDDEN.matcher(inspectedSql).find()
+                || COMMA_JOIN.matcher(inspectedSql).find()) {
             throw new IllegalArgumentException(
                     "The generated SQL contains a prohibited construct.");
         }
 
-        String inspectedSql = removeStringLiterals(sql);
         Set<String> knownQualifiers = new HashSet<>();
         Matcher tables = TABLE_REFERENCE.matcher(inspectedSql);
         int tableCount = 0;
